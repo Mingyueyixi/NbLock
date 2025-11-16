@@ -1,0 +1,65 @@
+package com.nb.lock.ui
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.Menu
+import com.nb.lock.base.BaseActivity
+import com.nb.lock.base.FragmentNavigation
+import com.nb.lock.base.ViewModelProviders
+import com.nb.lock.databinding.LayoutMainBinding
+import com.nb.lock.route.AppRouter
+import com.nb.lock.ui.vm.AppUpdateViewModel
+import kotlin.jvm.java
+import kotlin.let
+
+
+class MainActivity : BaseActivity() {
+    private lateinit var fragmentNavigation: FragmentNavigation
+    private lateinit var binding: LayoutMainBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = LayoutMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        fragmentNavigation = FragmentNavigation(this, binding.mainContainer.id)
+        fragmentNavigation.navigate(MainFragment())
+
+        ViewModelProviders.from(this).get(AppUpdateViewModel::class.java).checkOnEnter(this)
+        handleDeeplinkRoute(intent)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        handleDeeplinkRoute(intent)
+    }
+
+    private fun handleDeeplinkRoute(intent: Intent?) {
+        if (intent == null) return
+        val from = intent.getStringExtra("from")
+//        if (DeepLinkActivity::class.java.name != from) {
+//            return
+//        }
+        intent.data?.let {
+            binding.root.post {
+                AppRouter.route(this, it.toString())
+            }
+        }
+    }
+
+
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() {
+        if (!fragmentNavigation.navigateBack()) {
+            super.onBackPressed()
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        super.onCreateOptionsMenu(menu)
+        JsonMenuManager.inflate(this, menu)
+        return true
+    }
+
+
+}

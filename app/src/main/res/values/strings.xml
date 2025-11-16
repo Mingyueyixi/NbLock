@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">枷锁</string>
+    <string name="app_xposed_description">拦截app启动</string>
+    <string name="module_not_active">模块未激活</string>
+    <string name="module_have_active">模块已激活</string>
+    <string name="module_version">模块版本</string>
+    <string name="donate">捐赠</string>
+    <string name="app_use_help">使用说明</string>
+    <string name="click_here_to_des">点击此处查看使用说明</string>
+    <string name="donate_description">万水千山总是情，打赏一点也是情</string>
+    <string name="app_update_not_tip">不再提示</string>
+    <string name="app_update_dialog_title">更新提示</string>
+    <string name="app_update_confirm_tip_format">检查到新版本：%s，是否更新？</string>
+    <string name="app_toast_open_download_url_fail">下载链接打开失败</string>
+    <string name="app_update_not_found">未检查到新版本</string>
+    <string name="app_code_branch">代码分支：%s</string>
+    <string name="app_commit_hash_format">提交哈希：%s</string>
+    <string name="app_build_time_format">构建时间：%s</string>
+    <string name="app_config">应用配置</string>
+    <string name="click_here_to_edit_config">点击此处编辑配置</string>
+</resources>
